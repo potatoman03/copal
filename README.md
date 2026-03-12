@@ -414,4 +414,6 @@ The high-value next steps are:
 
 ## License / Ownership
 
-No license file is included yet. Until that changes, treat the repository as private/internal.
+This repository is licensed under the MIT License.
+
+See [LICENSE](/Volumes/Jon/Projects/codexwork/LICENSE).
