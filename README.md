@@ -226,18 +226,35 @@ Local SQLite state currently includes:
 ### Requirements
 
 - macOS
-- Node.js
-- `pnpm`
+- Node.js installed locally
+- `pnpm` installed locally
+- a working `codex` installation on your path, with `codex app-server` available
 - Swift toolchain if you want to build the VM helper
-- a working `codex` installation on your path, or `CODEX_BINARY_PATH` set
 
-### Install
+Important:
+
+- this repository is a source checkout, not a packaged app release
+- CoPal does not bundle Codex for you yet
+- if `codex` is not on your shell path, set `CODEX_BINARY_PATH` to the binary you want CoPal to launch
+- your local Codex setup still needs to be authenticated the way you normally use it, such as ChatGPT/Codex sign-in or API-key-backed access
+
+You can sanity-check the most important prerequisite with:
 
 ```bash
+codex --version
+```
+
+If that fails, CoPal will not be able to start the local Codex runtime.
+
+### Clone and install
+
+```bash
+git clone git@github.com:potatoman03/copal.git
+cd copal
 pnpm install
 ```
 
-### Run the web app
+### Run the app
 
 ```bash
 pnpm dev
@@ -247,6 +264,27 @@ This starts:
 
 - web UI at `http://localhost:5173`
 - local API at `http://localhost:8787`
+
+### First use
+
+After `pnpm dev`:
+
+1. Open `http://localhost:5173`
+2. Select a folder
+3. Describe the task in plain language
+4. Press `Start`
+5. Chat with CoPal in the center pane
+6. Use the right side to inspect workspace files, previews, and artifacts
+
+That is the main product flow. You do not need to create projects manually for normal use.
+
+### If Codex is installed somewhere custom
+
+Run CoPal with an explicit binary path:
+
+```bash
+CODEX_BINARY_PATH=/absolute/path/to/codex pnpm dev
+```
 
 ### Build
 
@@ -304,6 +342,31 @@ pnpm benchmark:ingestion -- --profile large
 Latest benchmark report:
 
 - `.copal-data/benchmarks/reports/latest.json`
+
+## Using CoPal
+
+The intended everyday flow is:
+
+1. choose the folder you want CoPal to work with
+2. describe the outcome you want
+3. let Codex read the staged workspace and respond in chat
+4. open generated or discovered files in the preview pane
+
+CoPal is best suited right now for:
+
+- document-heavy local folders
+- summarization and synthesis
+- file-based research tasks
+- generating previewable local artifacts
+- iterating in chat against a real workspace
+
+What a user should expect today:
+
+- Codex runs locally as a child process launched by CoPal
+- local files are staged into a workspace before Codex works with them
+- retrieved local context is injected into turns when useful
+- previews are available for common document and web file types
+- the UI is web-based and local-first
 
 ## Harness Reuse
 
