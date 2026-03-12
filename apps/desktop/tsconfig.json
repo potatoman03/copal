@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": ["node", "electron"],
+    "allowImportingTsExtensions": true,
+    "baseUrl": ".",
+    "paths": {
+      "@copal/shared": ["../../packages/shared/src/index.ts"],
+      "@copal/db": ["../../packages/db/src/index.ts"],
+      "@copal/runtime-supervisor": ["../../packages/runtime-supervisor/src/index.ts"]
+    }
+  },
+  "include": [
+    "electron.vite.config.ts",
+    "src/main/**/*.ts",
+    "src/preload/**/*.ts",
+    "src/renderer/src/**/*.tsx",
+    "src/renderer/src/**/*.ts"
+  ]
+}

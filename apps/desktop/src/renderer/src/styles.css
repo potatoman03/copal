@@ -1,0 +1,275 @@
+:root {
+  color-scheme: light;
+  font-family: "IBM Plex Sans", "Avenir Next", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #1f2522;
+  background:
+    radial-gradient(circle at top left, rgba(216, 184, 111, 0.28), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(72, 117, 99, 0.2), transparent 22%),
+    #f2eee5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  background: #355848;
+  color: #fffaf2;
+  cursor: pointer;
+  padding: 0.7rem 1rem;
+}
+
+button.ghost {
+  background: rgba(53, 88, 72, 0.12);
+  color: #284236;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid rgba(31, 37, 34, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 251, 245, 0.82);
+  padding: 0.8rem 0.9rem;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.checkbox input {
+  width: auto;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+}
+
+.sidebar,
+.main-grid {
+  padding: 1.2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.main-grid {
+  grid-template-columns: 420px 280px 1fr;
+  align-content: start;
+}
+
+.panel {
+  border: 1px solid rgba(31, 37, 34, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 251, 245, 0.84);
+  box-shadow: 0 16px 40px rgba(73, 65, 50, 0.08);
+  padding: 1rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-header.compact {
+  margin-bottom: 0.5rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  color: #6d776f;
+}
+
+.inline-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.task-form,
+.attachment-box {
+  display: grid;
+  gap: 1rem;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.list li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.list span,
+.list small,
+p,
+code {
+  color: #566059;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+  margin-bottom: 0.75rem;
+}
+
+.status-running {
+  background: rgba(63, 127, 88, 0.16);
+  color: #2a6342;
+}
+
+.status-stopped,
+.status-starting,
+.status-error {
+  background: rgba(137, 70, 51, 0.12);
+  color: #7b3f2d;
+}
+
+.task-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.task-card,
+.run-link {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 0.25rem;
+  background: rgba(255, 247, 237, 0.9);
+  color: inherit;
+}
+
+.task-card.selected,
+.run-link.selected {
+  outline: 2px solid rgba(53, 88, 72, 0.35);
+}
+
+.detail-panel h2,
+.detail-panel h3 {
+  margin: 0;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 1.3rem;
+}
+
+.chip {
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  background: rgba(31, 37, 34, 0.08);
+  font-size: 0.9rem;
+}
+
+.chip-reference {
+  background: rgba(71, 117, 184, 0.12);
+}
+
+.chip-editable {
+  background: rgba(63, 127, 88, 0.12);
+}
+
+.chip-output {
+  background: rgba(180, 133, 55, 0.16);
+}
+
+.subgrid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1rem;
+  min-height: 0;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.summary-card {
+  border-radius: 16px;
+  padding: 0.9rem;
+  background: rgba(53, 88, 72, 0.08);
+  display: grid;
+}
+
+.diff-list li {
+  padding: 0.8rem;
+  border-radius: 14px;
+  background: rgba(248, 243, 235, 0.85);
+}
+
+.diff-list li.stale {
+  background: rgba(149, 93, 76, 0.12);
+}
+
+.empty-state {
+  display: grid;
+  place-content: center;
+  min-height: 320px;
+  text-align: center;
+}
+
+@media (max-width: 1280px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subgrid {
+    grid-template-columns: 1fr;
+  }
+}

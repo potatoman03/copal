@@ -1,0 +1,23 @@
+{
+  "name": "copal-local",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter @copal/shared build && pnpm --filter @copal/db build && pnpm --filter @copal/plugin-sdk build && pnpm --filter @copal/runtime-supervisor build && pnpm --filter @copal/harness build && pnpm --filter @copal/web dev",
+    "dev:harness": "pnpm --filter @copal/shared build && pnpm --filter @copal/db build && pnpm --filter @copal/plugin-sdk build && pnpm --filter @copal/runtime-supervisor build && pnpm --filter @copal/harness build && pnpm --filter @copal/harness start",
+    "dev:desktop": "pnpm --filter @copal/desktop dev",
+    "benchmark:ingestion": "pnpm --filter @copal/shared build && pnpm --filter @copal/db build && pnpm --filter @copal/plugin-sdk build && pnpm --filter @copal/runtime-supervisor build && pnpm --filter @copal/harness build && node scripts/benchmark-ingestion.mjs",
+    "cleanup:demo": "pnpm --filter @copal/db build && pnpm --filter @copal/runtime-supervisor build && node scripts/cleanup-demo-data.mjs",
+    "build": "pnpm --filter @copal/shared build && pnpm --filter @copal/db build && pnpm --filter @copal/plugin-sdk build && pnpm --filter @copal/runtime-supervisor build && pnpm --filter @copal/harness build && pnpm --filter @copal/guest-daemon build && pnpm --filter @copal/web build",
+    "build:desktop": "pnpm --filter @copal/desktop build",
+    "typecheck": "pnpm --filter @copal/shared build && pnpm --filter @copal/db build && pnpm --filter @copal/plugin-sdk build && pnpm --filter @copal/runtime-supervisor typecheck && pnpm --filter @copal/harness typecheck && pnpm --filter @copal/guest-daemon typecheck && pnpm --filter @copal/web typecheck",
+    "typecheck:desktop": "pnpm --filter @copal/desktop typecheck",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.4"
+  }
+}

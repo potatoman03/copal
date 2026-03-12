@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+.vite
+.turbo
+coverage
+*.tsbuildinfo
+apps/desktop/out
+apps/desktop/dist-electron
+native/vm-helper/.build
+.copal-data
+.cowork-data
+.tmp
+._*

@@ -1,0 +1,43 @@
+{
+  "name": "@copal/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node ../../scripts/ensure-vm-helper.mjs && node ../../scripts/cleanup-dev-ports.mjs && pnpm --filter @copal/shared build && pnpm --filter @copal/db build && pnpm --filter @copal/runtime-supervisor build && pnpm --filter @copal/harness build",
+    "dev": "concurrently -k -n server,client -c cyan,magenta \"pnpm run dev:server\" \"pnpm run dev:client\"",
+    "predev:server": "tsc -p tsconfig.server.json",
+    "dev:server": "concurrently -k -n build,serve -c blue,green \"tsc -w -p tsconfig.server.json --preserveWatchOutput\" \"node --watch dist-server/index.js\"",
+    "dev:client": "vite",
+    "start": "node dist-server/index.js",
+    "prebuild": "pnpm --filter @copal/shared build && pnpm --filter @copal/db build && pnpm --filter @copal/runtime-supervisor build && pnpm --filter @copal/harness build",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "pretypecheck": "pnpm --filter @copal/shared build && pnpm --filter @copal/db build && pnpm --filter @copal/runtime-supervisor build && pnpm --filter @copal/harness build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json"
+  },
+  "dependencies": {
+    "@copal/harness": "workspace:*",
+    "@copal/runtime-supervisor": "workspace:*",
+    "@copal/shared": "workspace:*",
+    "cors": "^2.8.5",
+    "esbuild": "^0.25.0",
+    "express": "^4.21.2",
+    "mammoth": "^1.9.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.1"
+  }
+}
